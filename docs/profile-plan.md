@@ -23,7 +23,7 @@ Why this works for all three audiences at once:
 | Blog / email | empty | No contact path. See §7 decision. |
 | README | Plain text since 2026-12-06 strip-back. Accurate, but reads as a flat paragraph + coursework list. Quokka mentioned once, org not linked, no structure, no "where to click". | Source: inventory.md §Existing profile README |
 | Public repos (17) | Coursework 2022–2024, `C`, `Timeguessr-Tracker`, profile repo. Stars 0–2. | Pinning these as headline work says "student". They are background, dated as such. |
-| Strong side work | Neon Sumi, knut, stampla, genealogy site, everything-music — **all private** on GitHub today. | Cannot pin/link as public proof until visibility is decided per repo (§5). |
+| Strong side work | Neon Sumi (**dead/dormant** — Daniel 2026-12-12), knut (**frozen only**), stampla, genealogy site, everything-music — **all private** on GitHub today. | Cannot pin/link as public proof; dead/frozen repos must not headline (§5). No live public flagship exists today — newest public work is `Timeguessr-Tracker` (2025-09). |
 | Quokka AB org (`Quokka-AB`) | 0 public repos, membership not public, blog `quokka.se`. | Correct professionally — but the profile must *name and link* it, or a cold visitor connects "Quokka" in company field to nothing. |
 
 History that constrains this plan: Oct 2026 runs were redesigned repeatedly; Daniel rejected animated/multi-panel imagery as "too many things moving, dizzying". **Still, text-first is settled. Do not relitigate animation.**
@@ -73,8 +73,8 @@ in TypeScript and Python, on Azure.          Source: inventory.md Evidence row 1
 
 - Day work: LLM pipelines and the products around them, in private repos in the
   Quokka AB organisation.                            Source: Daniel 2026-12-12 + README.md:1-4
-- Side build: [Neon Sumi](https://github.com/Danneftw1/neon-sumi) — a Claude Code status
-  line/cockpit…                                    Source: inventory.md Proof §1 — LINK ONLY AFTER §5 flip
+- Side projects run private (below); public repos here are finished experiments
+  and older coursework, dated as such.               Source: inventory.md snapshot 2026-12-12
 
 ## How I work
 
@@ -97,10 +97,12 @@ in TypeScript and Python, on Azure.          Source: inventory.md Evidence row 1
 
 ## Side projects
 
-- **Neon Sumi** — status line for Claude Code: context left, limits, branch/PR, dev servers.
-- **knut** — a small diagram engine: DSL → JSON → lint → layout → SVG.   Source: inventory.md Proof §1-2, conditional on §5
+- **knut** — a small diagram engine: DSL → JSON → lint → layout → SVG. Frozen.   Source: inventory.md Proof §2; Daniel 2026-12-12 (frozen)
 - **Utgrävningen** — one-file genealogy site; every fact graded by how well it is sourced.
                                                      Source: inventory.md Proof §3 (method only, never facts/site)
+
+Earlier: Neon Sumi — a Claude Code status line/cockpit (MIT intent, now dormant).
+                                                     Source: inventory.md Proof §1; Daniel 2026-12-12 (dead/dormant)
 
 Most of my day work is private (Quokka client projects). Public repos here are side
 projects, open-source tooling and older coursework (IT-högskolan, AI/ML 2022–2024).
@@ -125,11 +127,10 @@ Second signature, text pipeline (still, no image):
 GitHub pins: max 6, only public repos you own/contributed to recently. Today the five strongest proof points are **private**, so pinning coursework now would mislabel the profile. Order of operations:
 
 1. **Quokka AB org is not pinnable proof** (0 public repos, private membership) — linked in README line 1 instead. That link *is* the pointer; do not apologise for it.
-2. **Neon Sumi — flip public first** (MIT licence + demo page already exist; repo is private today, which contradicts its own README). Verify the Pages demo resolves logged-out. Then: pin #1, link in README. Check: `gh api repos/Danneftw1/neon-sumi --jq .visibility` → `public`.
-3. **knut — decide licence/public** (now private + UNLICENSED). Either publish with a licence + README (spec → problem/setup/demo), or leave unpinned and unlinked. Do not half-claim it.
+2. **Neon Sumi is dead/dormant — do not resurrect it for a pin** (Daniel, 2026-12-12). No flip-to-public campaign, no headline. One "Earlier:" line in the README (§4) is enough; its MIT/demo surface stays a historical footnote. Check: `gh api repos/Danneftw1/neon-sumi` last pushed 2026-10-30.
+3. **knut is frozen — specimen only, if ever published.** Either leave private/unlinked (default), or publish once with licence + README explicitly labelled frozen/archived. Never present as current work. Check: `gh api repos/Danneftw1/knut` last pushed 2026-10-28.
 4. **Genealogy / stampla / everything-music — stay private.** Describe the *method* in README (§4) without linking repos, facts, data, or the password-gated sites. Their evidence value is the working habit, not a click.
-5. **Until step 2 lands:** pin nothing, or pin only `Danneftw1` profile + `Timeguessr-Tracker` if a finished, explainable-in-30s demo is wanted. Coursework stays as the dated one-liner in §4 — background, not headline.
-6. Cap at 3–4 pins, best first, matched 1:1 to README "Side projects". Unpin zombies ruthlessly (formats.md Pattern 1/5).
+5. **Pins today: none.** No live public flagship exists (newest public: profile repo, then `Timeguessr-Tracker` 2025-09). Pinning coursework or dead/frozen repos to fill the grid mislabels the profile. First pin waits for the next finished public build; cap 3–4 when that happens, matched 1:1 to README. `navet` is active but private — same rule, no pin.
 
 ## 6. Visual and formatting rules (binding for implementation)
 
@@ -145,7 +146,7 @@ GitHub pins: max 6, only public repos you own/contributed to recently. Today the
 1. Bio A1 vs A2 (§3) — and retiring "PLEASE JUST FIX" from the bio.
 2. Location `Göteborg, Sweden` vs `Göteborg`.
 3. Blog field: `quokka.se` or empty.
-4. Flip `neon-sumi` public (verify demo resolves first)? Licence + publish `knut`, or keep private?
+4. Publish frozen `knut` as a labelled specimen, or keep private? (Neon Sumi: settled — dead, no resurrection, §5.)
 5. Contact path: no LinkedIn (settled Oct), no public email on file — README ends at org link + GitHub, or add an email Daniel actually answers?
 6. The mono pipeline line (§4 signature 2) in or out?
 
@@ -153,8 +154,7 @@ Everything else above is decided and written down; implementation follows it wit
 
 ## 8. Implementation checklist (later, on Daniel's go)
 
-- [ ] `gh repo edit Danneftw1/neon-sumi --visibility public` (if decided) + logged-out demo check
-- [ ] Bio/company/location/blog per §3/§7 via `gh api` or UI
+- [ ] Bio/company/location/blog per §3/§7 via `gh api` or UI (no neon-sumi flip — dead, §5)
 - [ ] README PR on `Danneftw1/Danneftw1` using §4 draft; `node tools/check-readme.mjs` green if it still exists
 - [ ] Pins per §5 sequence
 - [ ] Screenshots light/dark/mobile in PR; Daniel merges (public profile — never auto-merge)
